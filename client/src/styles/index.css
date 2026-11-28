@@ -12,6 +12,9 @@
   --shadow: 0 8px 24px rgba(112, 74, 0, 0.12);
   --danger: #c8412a;
   --good: #2f8f55;
+  --wax: #fbe8a8;
+  --wax-edge: #e6c85f;
+  --wax-inner: #f1d474;
   --radius: 16px;
   --font-display: "Bricolage Grotesque", "Segoe UI", sans-serif;
   --font-body: "DM Sans", "Segoe UI", sans-serif;
@@ -27,6 +30,9 @@
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   --danger: #ef7a62;
   --good: #5fc385;
+  --wax: #3f2e0d;
+  --wax-edge: #5b4313;
+  --wax-inner: #2a1e08;
 }
 
 * { box-sizing: border-box; }
@@ -137,26 +143,6 @@ button { font-family: inherit; }
 .hero-sub { font-size: 1.1rem; color: var(--muted); max-width: 34rem; margin-bottom: 1.5rem; }
 .hero-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
 
-.hive3d { position: relative; height: 380px; perspective: 900px; }
-.hive3d-inner {
-  position: absolute; inset: 0; transform-style: preserve-3d;
-  transform: rotateX(48deg) rotateZ(-18deg);
-  animation: hiveSway 9s ease-in-out infinite alternate;
-}
-.hex {
-  position: absolute; left: 50%; top: 50%; width: 84px; height: 97px; margin: -48px 0 0 -42px;
-  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
-  display: grid; place-items: center;
-  animation: hexBob 4.2s ease-in-out infinite;
-}
-.hex-honey { background: var(--honey); }
-.hex-amber { background: #ffd54a; }
-.hex-dark { background: var(--ink); }
-[data-theme="dark"] .hex-dark { background: #5a3f10; }
-.hex-bee { font-size: 2rem; transform: rotateZ(18deg) rotateX(-48deg); }
-
-@keyframes hiveSway { from { transform: rotateX(48deg) rotateZ(-26deg); } to { transform: rotateX(40deg) rotateZ(-8deg); } }
-@keyframes hexBob { 0%, 100% { translate: 0 0 0; } 50% { translate: 0 0 26px; } }
 
 .flying-bees { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
 .fly { position: absolute; }
@@ -222,8 +208,6 @@ button { font-family: inherit; }
 .stat-label { color: var(--muted); font-weight: 700; font-size: 0.9rem; }
 .stat-value { font-family: var(--font-display); font-weight: 800; font-size: 1.6rem; }
 .hive-svg { width: 100%; max-width: 420px; display: block; margin: 0 auto 0.5rem; }
-.cell { fill: var(--honey); fill-opacity: 0.12; stroke: var(--honey-deep); stroke-width: 1.5; }
-.cell-full { fill-opacity: 1; fill: var(--honey); }
 .goal-done { color: var(--good); font-weight: 700; }
 .summary-list li { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px dashed var(--border); }
 .ach { display: flex; gap: 0.8rem; align-items: center; padding: 0.5rem 0; opacity: 0.5; filter: grayscale(0.8); }
@@ -267,7 +251,7 @@ button { font-family: inherit; }
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; min-height: 0; }
-  .hive3d { height: 300px; }
+  .comb-stage { height: 330px; }
   .focus-layout, .grid-2 { grid-template-columns: 1fr; }
   .nav-inner { flex-wrap: wrap; gap: 0.5rem; }
   .nav-links { order: 3; width: 100%; flex-basis: 100%; }
@@ -277,3 +261,46 @@ button { font-family: inherit; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .flying-bees { display: none; }
 }
+
+/* ---------- honeycomb hero ---------- */
+.comb-stage { position: relative; height: 430px; display: grid; place-items: center; perspective: 1100px; }
+.comb-floor { position: absolute; bottom: 6%; left: 50%; width: 60%; height: 34px; margin-left: -30%; border-radius: 50%; background: var(--ink); opacity: 0.2; filter: blur(16px); animation: floorPulse 5s ease-in-out infinite alternate; }
+[data-theme="dark"] .comb-floor { background: #000; opacity: 0.45; }
+.comb-tilt { position: relative; width: min(400px, 92%); aspect-ratio: 1; transform-style: preserve-3d; animation: combSway 11s ease-in-out infinite alternate; }
+.comb-svg { width: 100%; height: 100%; overflow: visible; display: block; }
+
+.comb-cell { animation: combBob 5s ease-in-out infinite; }
+.comb-side { fill: #b57a00; }
+[data-theme="dark"] .comb-side { fill: #6a4606; }
+.comb-honey { fill: url(#gHoney); }
+.comb-amber { fill: url(#gAmber); }
+.comb-center { fill: url(#gDark); stroke: var(--honey); stroke-width: 5; }
+.comb-wax { fill: var(--wax); stroke: var(--wax-edge); stroke-width: 2.5; }
+.comb-wax-inner { fill: var(--wax-inner); }
+.comb-shine { fill: #fff; opacity: 0.4; }
+
+.comb-bee { position: absolute; inset: 0; margin: auto; animation: beeHover 3.2s ease-in-out infinite; filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.35)); }
+.comb-orbit { position: absolute; inset: 0; animation: orbit 15s linear infinite; pointer-events: none; }
+.comb-orbit-bee { position: absolute; top: -1%; left: calc(50% - 17px); filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.3)); }
+
+.bee-flap .wing { transform-box: fill-box; transform-origin: 50% 90%; animation: wingFlap 0.16s ease-in-out infinite alternate; }
+.bee-flap .wing-2 { animation-delay: -0.08s; }
+
+@keyframes combSway { from { transform: rotateX(18deg) rotateY(-14deg); } to { transform: rotateX(28deg) rotateY(12deg); } }
+@keyframes combBob { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
+@keyframes beeHover { 0%, 100% { translate: 0 -2px; } 50% { translate: 0 -12px; } }
+@keyframes floorPulse { from { transform: scaleX(0.9); } to { transform: scaleX(1.05); } }
+@keyframes wingFlap { to { transform: scaleY(0.55); } }
+
+/* ---------- dashboard hive cells ---------- */
+.cell-side { fill: #b57a00; }
+[data-theme="dark"] .cell-side { fill: #6a4606; }
+.cell { fill: var(--wax); stroke: var(--wax-edge); stroke-width: 1.5; }
+.cell-full { fill: var(--honey); stroke: #ffe58a; }
+.cell-growing { fill: var(--honey); stroke: var(--honey-deep); }
+
+/* ---------- password field ---------- */
+.password-wrap { position: relative; display: block; width: 100%; }
+.password-wrap .input { padding-right: 3rem; }
+.eye-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); width: 38px; height: 38px; display: grid; place-items: center; background: transparent; border: none; border-radius: 10px; color: var(--muted); cursor: pointer; }
+.eye-btn:hover { color: var(--text); background: var(--surface-2); }

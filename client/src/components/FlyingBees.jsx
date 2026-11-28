@@ -4,9 +4,9 @@ import Logo from "./Logo";
 export default function FlyingBees() {
   return (
     <div className="flying-bees" aria-hidden="true">
-      <Logo size={34} className="fly fly-1" />
-      <Logo size={26} className="fly fly-2" />
-      <Logo size={30} className="fly fly-3" />
+      <Logo size={34} className="fly fly-1" flap />
+      <Logo size={26} className="fly fly-2" flap />
+      <Logo size={30} className="fly fly-3" flap />
     </div>
   );
 }

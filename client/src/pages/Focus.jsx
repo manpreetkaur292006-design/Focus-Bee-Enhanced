@@ -64,7 +64,7 @@ export default function Focus() {
     },
   });
 
-  const started = timer.elapsed > 0 || timer.running;
+  const started = timer.started;
   const score = Math.max(100 - timer.distractions * 10, 0);
 
   const onStart = () => {

@@ -8,6 +8,7 @@ export function useTimer({ focusMinutes, breakMinutes, onFocusDone, onBreakDone,
   const [mode, setMode] = useState("focus");
   const [left, setLeft] = useState(focusTotal);
   const [running, setRunning] = useState(false);
+  const [began, setBegan] = useState(false); // true from the first Start until the session ends
   const [distractions, setDistractions] = useState(0);
 
   // Refs hold the latest values for the interval callback.
@@ -22,12 +23,12 @@ export function useTimer({ focusMinutes, breakMinutes, onFocusDone, onBreakDone,
   callbacks.current = { onFocusDone, onBreakDone, onGiveUp };
 
   const total = mode === "focus" ? focusTotal : breakTotal;
-  const elapsed = total - left;
+  const elapsed = began ? Math.max(0, total - left) : 0;
 
-  // While idle, changing the settings updates the clock.
+  // Until the user presses Start, the clock always follows the settings.
   useEffect(() => {
-    if (!running && elapsed === 0) setLeft(total);
-  }, [total, running, elapsed]);
+    if (!began) setLeft(total);
+  }, [began, total]);
 
   const resetDistractions = () => {
     distRef.current = 0;
@@ -83,7 +84,10 @@ export function useTimer({ focusMinutes, breakMinutes, onFocusDone, onBreakDone,
     return () => document.removeEventListener("visibilitychange", onVisibility);
   }, [running, addDistraction]);
 
-  const start = () => setRunning(true);
+  const start = () => {
+    setBegan(true);
+    setRunning(true);
+  };
   const pause = () => setRunning(false);
 
   // Ending a focus session early saves it as "broken" (a bee loses its way).
@@ -92,10 +96,15 @@ export function useTimer({ focusMinutes, breakMinutes, onFocusDone, onBreakDone,
       callbacks.current.onGiveUp({ focusSeconds: elapsed, distractions: distRef.current });
     }
     setRunning(false);
+    setBegan(false);
     setMode("focus");
     setLeft(focusTotal);
     resetDistractions();
   };
 
-  return { mode, left, total, elapsed, running, distractions, start, pause, giveUp, addDistraction };
+  return {
+    mode, left, total, elapsed, running, distractions,
+    started: began,
+    start, pause, giveUp, addDistraction,
+  };
 }

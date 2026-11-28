@@ -1,8 +1,9 @@
 // Transparent SVG bee, so it looks right in both light and dark mode.
-export default function Logo({ size = 40, className = "" }) {
+// Pass flap to make the wings beat (used for the bees in the hero).
+export default function Logo({ size = 40, className = "", flap = false }) {
   return (
     <svg
-      className={className}
+      className={`${className} ${flap ? "bee-flap" : ""}`.trim()}
       width={size}
       height={size}
       viewBox="0 0 64 64"
@@ -14,8 +15,12 @@ export default function Logo({ size = 40, className = "" }) {
           <ellipse cx="30" cy="40" rx="19" ry="13" />
         </clipPath>
       </defs>
-      <ellipse cx="25" cy="22" rx="9" ry="14" transform="rotate(-25 25 22)" fill="#cfe8ff" fillOpacity="0.85" stroke="#6b8fb3" strokeWidth="2" />
-      <ellipse cx="38" cy="20" rx="9" ry="14" transform="rotate(15 38 20)" fill="#cfe8ff" fillOpacity="0.85" stroke="#6b8fb3" strokeWidth="2" />
+      <g className="wing">
+        <ellipse cx="25" cy="22" rx="9" ry="14" transform="rotate(-25 25 22)" fill="#cfe8ff" fillOpacity="0.85" stroke="#6b8fb3" strokeWidth="2" />
+      </g>
+      <g className="wing wing-2">
+        <ellipse cx="38" cy="20" rx="9" ry="14" transform="rotate(15 38 20)" fill="#cfe8ff" fillOpacity="0.85" stroke="#6b8fb3" strokeWidth="2" />
+      </g>
       <ellipse cx="30" cy="40" rx="19" ry="13" fill="#F5B301" />
       <g clipPath="url(#bee-body)" fill="#2A1D0B">
         <rect x="22" y="25" width="5" height="30" />
